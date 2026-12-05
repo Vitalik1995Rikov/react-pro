@@ -1,7 +1,7 @@
-import TaskCard from "entities/task/ui/TaskCard";
+import { TaskList } from 'features/TaskList/ui/TaskList';
 
 function App() {
-  return <TaskCard title="title1" completed/>;
+  return <TaskList />;
 }
 
 export default App;
