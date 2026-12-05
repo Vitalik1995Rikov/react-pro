@@ -1,14 +1,19 @@
 import TaskCard from 'entities/task/ui/TaskCard';
-import { useTasks } from '../model/useTasks';
 
-export const TaskList = () => {
-  const { tasks } = useTasks([
-    { id: '1', title: 'title1', completed: true },
-    { id: '2', title: 'title2', completed: false },
-    { id: '3', title: 'title3', completed: true },
-  ]);
+import type { Task } from 'entities/task/model/types';
 
+type TaskListProps = {
+  tasks: Task[];
+  onRemove: (id: string) => void;
+};
+
+export const TaskList = ({ tasks, onRemove }: TaskListProps) => {
   return tasks.map((task) => {
-    return <TaskCard key={task.id} title={task.title} completed={task.completed} />;
+    return (
+      <div key={task.id}>
+        <TaskCard title={task.title} completed={task.completed} />
+        <button onClick={() => onRemove(task.id)}>Удалить</button>
+      </div>
+    );
   });
 };

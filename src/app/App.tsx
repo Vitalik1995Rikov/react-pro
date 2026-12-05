@@ -1,7 +1,7 @@
-import { TaskList } from 'features/TaskList/ui/TaskList';
+import { TaskPage } from 'pages/tasks/ui/TaskPage';
 
 function App() {
-  return <TaskList />;
+  return <TaskPage />;
 }
 
 export default App;

@@ -1,0 +1,19 @@
+.widget {
+  display: grid;
+  gap: 16px;
+  max-width: 600px;
+  padding: 20px;
+  border: 1px solid #ddd;
+  border-radius: 12px;
+}
+
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.filters button[aria-pressed='true'] {
+  background: #2457d6;
+  color: white;
+}
