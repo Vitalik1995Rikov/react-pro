@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useCallback, useMemo, useState } from 'react';
 
 import type { Task } from 'entities/task/model/types';
 
@@ -20,9 +20,9 @@ export function useTasks() {
     });
   }, [tasks, filter]);
 
-  const removeTask = (id: string) => {
+  const removeTask = useCallback((id: string) => {
     setTasks((tasks) => tasks.filter((task) => task.id !== id));
-  };
+  }, []);
 
   return { tasks: filteredTasks, filter, setFilter, removeTask };
 }
