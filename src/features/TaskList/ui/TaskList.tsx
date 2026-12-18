@@ -4,7 +4,7 @@ import type { Task } from 'entities/task/model/types';
 
 type TaskListProps = {
   tasks: Task[];
-  onRemove: (id: string) => void;
+  onRemove: (id: number) => void;
 };
 
 export const TaskList = ({ tasks, onRemove }: TaskListProps) => {
