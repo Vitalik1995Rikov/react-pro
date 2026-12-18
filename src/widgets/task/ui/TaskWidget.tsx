@@ -3,11 +3,7 @@ import { TaskList } from 'features/TaskList/ui/TaskList';
 import styles from './TaskWidget.module.css';
 
 export const TaskWidget = () => {
-  const { tasks, filter, setFilter, removeTask } = useTasks([
-    { id: '1', title: 'title1', completed: true },
-    { id: '2', title: 'title2', completed: false },
-    { id: '3', title: 'title3', completed: true },
-  ]);
+  const { tasks, filter, setFilter, removeTask } = useTasks();
 
   return (
     <section className={styles.widget} aria-label="Список задач">
