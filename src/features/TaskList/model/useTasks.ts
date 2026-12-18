@@ -1,4 +1,4 @@
-import { useCallback, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 
 import { useGetTasksQuery } from 'entities/task/api/tasksApi';
 
@@ -9,14 +9,16 @@ export type Filter = 'all' | 'completed' | 'incomplete';
 export function useTasks() {
   const { data, isLoading, isError, refetch } = useGetTasksQuery();
   const [tasks, setTasks] = useState<Task[]>([]);
-  const [previousData, setPreviousData] = useState<Task[] | undefined>(undefined);
+  const initialized = useRef(false);
   const [filter, setFilter] = useState<Filter>('all');
 
-  // Copy a new server response once, preserving local edits between renders.
-  if (data !== previousData) {
-    setPreviousData(data);
-    setTasks(data ? data.map((task) => ({ ...task })) : []);
-  }
+  useEffect(() => {
+    if (data === undefined || initialized.current) return;
+
+    initialized.current = true;
+    // Копируем один раз, чтобы удалённые локально задачи не восстанавливались.
+    setTasks(data.map((task) => ({ ...task })));
+  }, [data]);
 
   const filteredTasks = useMemo(() => {
     return tasks.filter((task) => {
