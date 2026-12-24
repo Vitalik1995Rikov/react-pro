@@ -1,16 +1,24 @@
-import { useCallback, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+
+import { useGetTasksQuery } from 'entities/task/api/tasksApi';
 
 import type { Task } from 'entities/task/model/types';
 
 export type Filter = 'all' | 'completed' | 'incomplete';
 
 export function useTasks() {
-  const [tasks, setTasks] = useState<Task[]>([
-    { id: '1', title: 'title1', completed: true },
-    { id: '2', title: 'title2', completed: false },
-    { id: '3', title: 'title3', completed: true },
-  ]);
+  const { data, isLoading, isError, refetch } = useGetTasksQuery();
+  const [tasks, setTasks] = useState<Task[]>([]);
+  const initialized = useRef(false);
   const [filter, setFilter] = useState<Filter>('all');
+
+  useEffect(() => {
+    if (data === undefined || initialized.current) return;
+
+    initialized.current = true;
+    // Копируем один раз, чтобы удалённые локально задачи не восстанавливались.
+    setTasks(data.map((task) => ({ ...task })));
+  }, [data]);
 
   const filteredTasks = useMemo(() => {
     return tasks.filter((task) => {
@@ -20,9 +28,9 @@ export function useTasks() {
     });
   }, [tasks, filter]);
 
-  const removeTask = useCallback((id: string) => {
-    setTasks((tasks) => tasks.filter((task) => task.id !== id));
+  const removeTask = useCallback((id: number) => {
+    setTasks((currentTasks) => currentTasks.filter((task) => task.id !== id));
   }, []);
 
-  return { tasks: filteredTasks, filter, setFilter, removeTask };
+  return { tasks: filteredTasks, filter, setFilter, removeTask, isLoading, isError, refetch };
 }
