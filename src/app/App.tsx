@@ -1,7 +1,10 @@
-import { TaskPage } from 'pages/tasks/ui/TaskPage';
+import { RegistrationPage } from 'pages/registration/ui/RegistrationPage';
+import './App.css';
 
 function App() {
-  return <TaskPage />;
+  // TODO: Вернуть когда потребуется, пока убрал
+  // return <TaskPage />;
+  return <RegistrationPage />;
 }
 
 export default App;
