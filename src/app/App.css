@@ -1,0 +1,22 @@
+.registration-page {
+  max-width: 360px;
+  margin: 40px auto;
+  padding: 0 16px;
+  font-family: sans-serif;
+}
+.form-field {
+  display: grid;
+  gap: 6px;
+  margin-bottom: 16px;
+}
+.form-field input {
+  min-width: 0;
+  padding: 8px;
+}
+.field-error {
+  margin: 0;
+  font-size: 14px;
+}
+.field-error {
+  color: #b00020;
+}
