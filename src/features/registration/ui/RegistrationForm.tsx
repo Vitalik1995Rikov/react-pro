@@ -1,12 +1,19 @@
 import { useState } from 'react';
 import { useForm } from 'react-hook-form';
+import { zodResolver } from '@hookform/resolvers/zod';
+import { z } from 'zod';
 
-type RegistrationValues = {
-  username: string;
-  email: string;
-  password: string;
-  confirmPassword: string;
-};
+const schema = z
+  .object({
+    username: z.string().trim().min(1, 'Введите имя пользователя'),
+    email: z.string().min(1, 'Введите email').includes('@', 'Email должен содержать @'),
+    password: z.string().min(1, 'Введите пароль').min(6, 'Минимум 6 символов'),
+    confirmPassword: z.string().min(1, 'Подтвердите пароль'),
+  })
+  .refine((data) => data.password === data.confirmPassword, {
+    message: 'Пароли должны совпадать',
+    path: ['confirmPassword'],
+  });
 
 export function RegistrationForm() {
   const [submitted, setSubmitted] = useState(false);
@@ -14,10 +21,10 @@ export function RegistrationForm() {
     register,
     handleSubmit,
     reset,
-    formState: { errors, isSubmitting },
-  } = useForm<RegistrationValues>({
+    formState: { errors },
+  } = useForm<z.infer<typeof schema>>({
+    resolver: zodResolver(schema),
     mode: 'onTouched',
-    defaultValues: { username: '', email: '', password: '', confirmPassword: '' },
   });
 
   function onSubmit() {
@@ -31,15 +38,12 @@ export function RegistrationForm() {
         <label htmlFor="username">Имя пользователя</label>
         <input
           id="username"
+          type="text"
           autoComplete="username"
-          placeholder="Например, alex"
           required
           aria-invalid={!!errors.username}
           aria-describedby={errors.username ? 'username-error' : undefined}
-          {...register('username', {
-            required: 'Введите имя пользователя',
-            validate: (value) => value.trim().length > 0 || 'Введите имя пользователя',
-          })}
+          {...register('username')}
         />
         {errors.username && (
           <p className="field-error" id="username-error" role="alert">
@@ -53,14 +57,10 @@ export function RegistrationForm() {
           id="email"
           type="email"
           autoComplete="email"
-          placeholder="you@example.com"
           required
           aria-invalid={!!errors.email}
           aria-describedby={errors.email ? 'email-error' : undefined}
-          {...register('email', {
-            required: 'Введите email',
-            validate: (value) => value.includes('@') || 'Email должен содержать @',
-          })}
+          {...register('email')}
         />
         {errors.email && (
           <p className="field-error" id="email-error" role="alert">
@@ -74,15 +74,10 @@ export function RegistrationForm() {
           id="password"
           type="password"
           autoComplete="new-password"
-          placeholder="Придумайте пароль"
           required
           aria-invalid={!!errors.password}
-          aria-describedby={errors.password ? 'password-hint password-error' : 'password-hint'}
-          {...register('password', {
-            required: 'Введите пароль',
-            minLength: { value: 6, message: 'Пароль должен содержать минимум 6 символов' },
-            deps: ['confirmPassword'],
-          })}
+          aria-describedby={errors.password ? 'password-error' : undefined}
+          {...register('password', { deps: ['confirmPassword'] })}
         />
         {errors.password && (
           <p className="field-error" id="password-error" role="alert">
@@ -96,14 +91,10 @@ export function RegistrationForm() {
           id="confirmPassword"
           type="password"
           autoComplete="new-password"
-          placeholder="Повторите пароль"
           required
           aria-invalid={!!errors.confirmPassword}
           aria-describedby={errors.confirmPassword ? 'confirmPassword-error' : undefined}
-          {...register('confirmPassword', {
-            required: 'Подтвердите пароль',
-            validate: (value, values) => value === values.password || 'Пароли должны совпадать',
-          })}
+          {...register('confirmPassword')}
         />
         {errors.confirmPassword && (
           <p className="field-error" id="confirmPassword-error" role="alert">
@@ -111,9 +102,7 @@ export function RegistrationForm() {
           </p>
         )}
       </div>
-      <button type="submit" disabled={isSubmitting}>
-        Зарегистрироваться
-      </button>
+      <button type="submit">Зарегистрироваться</button>
       {submitted && <p role="status">Форма успешно проверена</p>}
     </form>
   );
