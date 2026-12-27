@@ -14,6 +14,7 @@ export function PreviousInput() {
         Введите текст:
         <input value={value} onChange={(event) => setValue(event.target.value)} />
       </label>
+      {/* eslint-disable-next-line*/}
       <p>Предыдущее значение: {previousValueRef.current}</p>
     </div>
   );
